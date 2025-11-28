@@ -35,6 +35,7 @@ are already deployed into an environment (e.g. "DEV", "PROD")
 Syntax: 
 ```bash
 $ export ORGANIZATION_ID=<organization-id>
+$ export API_KEY_ID=<api-key-id>
 $ export API_KEY=<api-key>
 $ ./data-structures-ci check \
     --manifestPath /path/to/manifest/snowplow-schemas.json \

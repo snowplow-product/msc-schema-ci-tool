@@ -16,8 +16,10 @@ object Main extends App {
 
   override def run(args: List[String]): ZIO[ZEnv, Nothing, ExitCode] =
     CommandIOApp
-      .run(name, description, version = version.some)(allSubcommands.map(_.leftWiden[Throwable]), args)
-      .provideCustomLayer(wireCliEnv)
+      .run[ZIO[ZEnv, Throwable, *]](name, description, version = version.some)(
+        allSubcommands.map(_.leftWiden[Throwable].provideCustomLayer(wireCliEnv)),
+        args
+      )
       .map(res => ExitCode(res.code))
       .catchAll(t => putStrLn(Console.RED + t.getMessage + Console.RESET).orDie.as(ExitCode.failure))
 

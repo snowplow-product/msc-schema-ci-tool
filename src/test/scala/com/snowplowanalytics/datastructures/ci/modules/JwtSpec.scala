@@ -18,6 +18,7 @@ import com.snowplowanalytics.datastructures.ci.{URL, UUID}
 object JwtSpec extends DefaultRunnableSpec {
 
   private val apiBaseUrl: URL      = "https://example.com"
+  private val apiKeyId: String     = "keyId"
   private val apiKey: String       = "key"
   private val organizationId: UUID = "18d4080d-b1c7-4d33-979d-3fd4be734cfb"
 
@@ -25,7 +26,8 @@ object JwtSpec extends DefaultRunnableSpec {
 
     private[JwtSpec] val matchRequest: Request[_, _] => Boolean =
       r =>
-        r.uri.toString == s"$apiBaseUrl/organizations/$organizationId/credentials/v2/token" &&
+        r.uri.toString == s"$apiBaseUrl/organizations/$organizationId/credentials/v3/token" &&
+          r.headers.contains(Header("X-API-Key-Id", apiKeyId)) &&
           r.headers.contains(Header("X-API-Key", apiKey))
 
     private[JwtSpec] val ok: Response[CJson] =
@@ -47,14 +49,14 @@ object JwtSpec extends DefaultRunnableSpec {
       suite("getAccessToken")(
         testM("should fail if api key is invalid") {
           assertM(
-            getAccessToken(apiBaseUrl, organizationId, "invalid api key").run
+            getAccessToken(apiBaseUrl, organizationId, "invalid api key id", "invalid api key").run
           )(
             fails(equalTo(CliError.Auth.InvalidApiKey))
           )
         },
         testM("should extract `accessToken` from the auth server's response when request succeeds") {
           assertM(
-            getAccessToken(apiBaseUrl, organizationId, apiKey)
+            getAccessToken(apiBaseUrl, organizationId, apiKeyId, apiKey)
           )(
             equalTo("token")
           )

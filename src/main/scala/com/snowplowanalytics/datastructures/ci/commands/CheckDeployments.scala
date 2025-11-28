@@ -22,6 +22,7 @@ case class CheckDeployments(
     environment: String,
     apiBaseUrl: URL,
     organizationId: UUID,
+    apiKeyId: String,
     apiKey: String
 ) extends CliSubcommand {
 
@@ -48,7 +49,7 @@ case class CheckDeployments(
     for {
       schemas  <- extractSchemaDependenciesFromManifest(Source.fromFile(manifestPath))
       _        <- printInfo(schemas)
-      token    <- getAccessToken(apiBaseUrl, organizationId, apiKey)
+      token    <- getAccessToken(apiBaseUrl, organizationId, apiKeyId, apiKey)
       result   <- verifySchemaDeployment(apiBaseUrl, token, organizationId, environment, schemas)
       exitCode <- result.fold(printSuccess.as(ExitCode.Success))(printError(_).as(ExitCode.Error))
     } yield exitCode

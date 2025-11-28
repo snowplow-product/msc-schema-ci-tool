@@ -22,6 +22,10 @@ object Cli {
         .env[String]("ORGANIZATION_ID", "UUID of the Snowplow organization as found in Snowplow BDP Console", "UUID")
         .refineToUuid
 
+    val apiKeyId: Opts[String] =
+      Opts
+        .env[String]("API_KEY_ID", "Snowplow BDP Console API key ID", "string")
+
     val apiKey: Opts[String] =
       Opts
         .env[String]("API_KEY", "Snowplow BDP Console API key", "string")
@@ -48,6 +52,7 @@ object Cli {
           Options.environment,
           Envs.apiBaseUrl,
           Envs.organizationId,
+          Envs.apiKeyId,
           Envs.apiKey
         ).mapN(CheckDeployments.apply)
       }

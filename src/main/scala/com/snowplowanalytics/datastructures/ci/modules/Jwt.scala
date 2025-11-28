@@ -15,21 +15,27 @@ object Jwt {
 
   trait Service {
 
-    def getAccessToken(apiBaseUrl: URL, organizationId: UUID, apiKey: String): IO[CliError, String]
+    def getAccessToken(apiBaseUrl: URL, organizationId: UUID, apiKeyId: String, apiKey: String): IO[CliError, String]
 
   }
 
   // accessors
-  def getAccessToken(apiBaseUrl: URL, organizationId: UUID, apiKey: String): ZIO[Jwt, CliError, String] =
-    ZIO.accessM(_.get[Jwt.Service].getAccessToken(apiBaseUrl, organizationId, apiKey))
+  def getAccessToken(apiBaseUrl: URL, organizationId: UUID, apiKeyId: String, apiKey: String): ZIO[Jwt, CliError, String] =
+    ZIO.accessM(_.get[Jwt.Service].getAccessToken(apiBaseUrl, organizationId, apiKeyId, apiKey))
 
   // implementations
   final class Auth0Impl(http: Http.Service) extends Service {
 
-    override def getAccessToken(apiBaseUrl: URL, organizationId: UUID, apiKey: String): IO[CliError, String] = {
+    override def getAccessToken(
+        apiBaseUrl: URL,
+        organizationId: UUID,
+        apiKeyId: String,
+        apiKey: String
+    ): IO[CliError, String] = {
       val request: SttpRequest =
         basicRequest
-          .get(uri"$apiBaseUrl/organizations/$organizationId/credentials/v2/token")
+          .get(uri"$apiBaseUrl/organizations/$organizationId/credentials/v3/token")
+          .header("X-API-Key-Id", apiKeyId)
           .header("X-API-Key", apiKey)
 
       val accessTokenExtractor: CJson => Either[ParsingError, String] =

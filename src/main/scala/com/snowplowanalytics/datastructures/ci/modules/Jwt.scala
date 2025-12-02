@@ -34,7 +34,9 @@ object Jwt {
     ): IO[CliError, String] = {
       val request: SttpRequest =
         basicRequest
+        
           .get(uri"$apiBaseUrl/organizations/$organizationId/credentials/v3/token")
+          .header("User-Agent", "data-structures-ci/2.0.0")
           .header("X-API-Key-Id", apiKeyId)
           .header("X-API-Key", apiKey)
 

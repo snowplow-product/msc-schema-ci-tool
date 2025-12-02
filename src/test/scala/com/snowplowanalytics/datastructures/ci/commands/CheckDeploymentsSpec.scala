@@ -29,6 +29,7 @@ object CheckDeploymentsSpec extends DefaultRunnableSpec {
         val environment: String = "DEV"
         val apiUrl: URL         = "https://example.com/api"
         val orgId: UUID         = "3e31e38c-001c-4edf-99bb-d2a9c2925bcb"
+        val apiKeyId: String    = "keyId"
         val apiKey: String      = "key"
 
         val command = CheckDeployments(
@@ -36,6 +37,7 @@ object CheckDeploymentsSpec extends DefaultRunnableSpec {
           environment,
           apiUrl,
           orgId,
+          apiKeyId,
           apiKey
         )
 
@@ -44,7 +46,7 @@ object CheckDeploymentsSpec extends DefaultRunnableSpec {
 
         val mockEnv: ULayer[Json with Jwt with DataStructuresApi] =
           ExtractSchemaDependenciesFromManifest(isSubtype[Source](anything), value(schemas)) ++
-            GetAccessToken(equalTo((apiUrl, orgId, apiKey)), value(token)) ++
+            GetAccessToken(equalTo((apiUrl, orgId, apiKeyId, apiKey)), value(token)) ++
             CheckSchemaDeployment(equalTo((apiUrl, token, orgId, environment, schemas.head)), value(true))
 
         assertM(command.process.provideCustomLayer(mockEnv))(equalTo(ExitCode.Success))

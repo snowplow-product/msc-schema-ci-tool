@@ -18,7 +18,7 @@ Currently, it supports one common task:
 You can download data-structures-ci using the following command:
 
 ```
-curl -L "https://github.com/snowplow-product/msc-schema-ci-tool/releases/download/1.0.0/data_structures_ci_1.0.0.zip" | jar xv 
+curl -L "https://github.com/snowplow-product/msc-schema-ci-tool/releases/download/2.0.0/data_structures_ci_2.0.0.zip" | jar xv 
 ```
 
 In order to be able to perform any task, you will need to be a customer and supply both your Organization ID and 
@@ -35,6 +35,7 @@ are already deployed into an environment (e.g. "DEV", "PROD")
 Syntax: 
 ```bash
 $ export ORGANIZATION_ID=<organization-id>
+$ export API_KEY_ID=<api-key-id>
 $ export API_KEY=<api-key>
 $ ./data-structures-ci check \
     --manifestPath /path/to/manifest/snowplow-schemas.json \
@@ -65,7 +66,7 @@ An example of how a manifest looks like:
 [gh-actions]: https://github.com/snowplow-product/msc-schema-ci-tool/actions?query=workflow%3Aci
 
 [gh-release-image]: https://img.shields.io/github/downloads/snowplow-product/msc-schema-ci-tool/total
-[gh-release]: https://github.com/snowplow-product/msc-schema-ci-tool/releases/download/1.0.0/data_structures_ci_1.0.0.zip
+[gh-release]: https://github.com/snowplow-product/msc-schema-ci-tool/releases/download/2.0.0/data_structures_ci_2.0.0.zip
 
 [license-image]: http://img.shields.io/badge/license-Apache--2-blue.svg?style=flat
 [license]: http://www.apache.org/licenses/LICENSE-2.0

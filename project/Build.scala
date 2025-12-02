@@ -4,7 +4,6 @@ import sbt.Keys._
 import sbtassembly.AssemblyPlugin.autoImport._
 import sbtassembly.AssemblyPlugin.defaultShellScript
 import sbtbuildinfo.BuildInfoPlugin.autoImport._
-import scalafix.sbt.ScalafixPlugin.autoImport.scalafixSemanticdb
 
 object Build {
 
@@ -44,9 +43,8 @@ object Build {
     "dev.zio"                       %% "zio-test-sbt"                  % Versions.zio   % Test,
     "io.circe"                      %% "circe-literal"                 % Versions.circe % Test,
     "org.slf4j"                      % "slf4j-nop"                     % "1.7.30",
-    compilerPlugin("org.typelevel" %% "kind-projector"     % "0.13.2" cross CrossVersion.full),
-    compilerPlugin("com.olegpy"    %% "better-monadic-for" % "0.3.1"),
-    compilerPlugin(scalafixSemanticdb)
+    compilerPlugin("org.typelevel" %% "kind-projector"     % "0.13.4" cross CrossVersion.full),
+    compilerPlugin("com.olegpy"    %% "better-monadic-for" % "0.3.1")
   )
 
   val scalafixDependencies: Seq[ModuleID] = Seq(
